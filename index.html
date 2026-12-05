@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thống kê thủ tục hành chính</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Áp dụng chế độ tối trước khi vẽ trang để tránh nháy màn hình
+        if (localStorage.getItem('tk-theme') === 'dark') document.documentElement.classList.add('dark');
+    </script>
+</head>
+<body>
+    <!-- Bộ biểu tượng SVG dùng chung -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="i-chart" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
+            <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/></symbol>
+            <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/></symbol>
+            <symbol id="i-city" viewBox="0 0 24 24"><path d="M4 21V5l6-2v18M10 9h8a2 2 0 0 1 2 2v10M3 21h18M14 13h2M14 17h2M6 8h1M6 12h1M6 16h1"/></symbol>
+            <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+            <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+            <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+            <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+            <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+            <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></symbol>
+            <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+            <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+            <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+            <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+            <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+            <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+        </defs>
+    </svg>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark"><svg><use href="#i-chart"/></svg></div>
+            <div>
+                <div class="brand-title">Thống kê thủ tục hành chính</div>
+                <div class="brand-sub" id="ten-don-vi">—</div>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <span id="source-badge" class="source-badge">Đang tải…</span>
+            <a href="kiosk.html" class="kiosk-link" id="btn-kiosk" title="Kiosk niêm yết & nộp hồ sơ" hidden>Kiosk nộp hồ sơ</a>
+            <a href="quan-tri.html" class="icon-btn" id="btn-admin" title="Trang quản trị" hidden><svg><use href="#i-gear"/></svg></a>
+            <button type="button" class="icon-btn" id="btn-reload" title="Tải lại dữ liệu"><svg><use href="#i-refresh"/></svg></button>
+            <button type="button" class="icon-btn" id="btn-theme" title="Đổi giao diện sáng/tối"><svg><use href="#i-moon"/></svg></button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="view-header">
+            <h1>Thống kê thủ tục và dịch vụ công</h1>
+            <div class="view-tabs" role="tablist">
+                <button type="button" class="view-tab active" role="tab" data-tab="overview" aria-selected="true"><svg><use href="#i-chart"/></svg> Tổng quan</button>
+                <button type="button" class="view-tab" role="tab" data-tab="catalog" aria-selected="false"><svg><use href="#i-table"/></svg> Danh mục chi tiết</button>
+            </div>
+        </div>
+
+        <div id="notice" class="notice" hidden></div>
+
+        <!-- ============== TAB 1: TỔNG QUAN ============== -->
+        <div id="panel-overview" class="panel" role="tabpanel">
+
+            <section class="card">
+                <div class="card-head">
+                    <h2 class="section-title"><svg><use href="#i-file"/></svg> Hiện trạng thủ tục hành chính</h2>
+                    <span class="muted">Cập nhật lúc <span id="update-time">—</span></span>
+                    <div class="switches">
+                        <label class="switch" id="nganhdoc-wrap" hidden title="TTHC do cơ quan ngành dọc (Thuế, Hải quan, Công an, BHXH, Kho bạc…) thực hiện">
+                            <input type="checkbox" id="toggle-nganhdoc">
+                            <span class="switch-track"></span>
+                            <span>Tính cả ngành dọc</span>
+                        </label>
+                        <label class="switch">
+                            <input type="checkbox" id="toggle-noibo" checked>
+                            <span class="switch-track"></span>
+                            <span>Tính cả TTHC nội bộ</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="stat-grid">
+                    <button type="button" class="stat-card tone-red" data-open-catalog="">
+                        <span class="stat-label"><i class="dot"></i>Tổng số TTHC đang hiệu lực</span>
+                        <strong class="stat-value" id="stat-total">0</strong>
+                        <svg class="stat-icon"><use href="#i-layers"/></svg>
+                    </button>
+                    <button type="button" class="stat-card tone-blue" data-open-catalog="Tỉnh">
+                        <span class="stat-label"><i class="dot"></i>Thực hiện tại cấp tỉnh</span>
+                        <strong class="stat-value" id="stat-tinh">0</strong>
+                        <svg class="stat-icon"><use href="#i-city"/></svg>
+                    </button>
+                    <button type="button" class="stat-card tone-violet" data-open-catalog="Xã">
+                        <span class="stat-label"><i class="dot"></i>Thực hiện tại cấp xã</span>
+                        <strong class="stat-value" id="stat-xa">0</strong>
+                        <svg class="stat-icon"><use href="#i-home"/></svg>
+                    </button>
+                </div>
+
+                <div class="card-head card-head-split">
+                    <div>
+                        <h2 class="section-title"><svg><use href="#i-trend"/></svg> Theo dõi biến động</h2>
+                        <div id="fluct-note" class="muted fluct-note"></div>
+                    </div>
+                    <select id="time-filter" class="select select-sm" aria-label="Khoảng thời gian">
+                        <option value="today">Hôm nay</option>
+                        <option value="week">Tuần này</option>
+                        <option value="month" selected>Tháng này</option>
+                        <option value="quarter">Quý này</option>
+                        <option value="year">Năm nay</option>
+                        <option value="all">Toàn bộ lịch sử</option>
+                    </select>
+                </div>
+                <div class="stat-grid">
+                    <button type="button" class="stat-card tone-green" data-detail="Ban hành mới">
+                        <span class="stat-label"><i class="dot"></i>Ban hành mới</span>
+                        <strong class="stat-value" id="stat-new">0</strong>
+                        <svg class="stat-icon"><use href="#i-plus"/></svg>
+                    </button>
+                    <button type="button" class="stat-card tone-amber" data-detail="Sửa đổi, bổ sung">
+                        <span class="stat-label"><i class="dot"></i>Sửa đổi – bổ sung</span>
+                        <strong class="stat-value" id="stat-amended">0</strong>
+                        <svg class="stat-icon"><use href="#i-edit"/></svg>
+                    </button>
+                    <button type="button" class="stat-card tone-red" data-detail="Bãi bỏ">
+                        <span class="stat-label"><i class="dot"></i>Bãi bỏ</span>
+                        <strong class="stat-value" id="stat-abolished">0</strong>
+                        <svg class="stat-icon"><use href="#i-trash"/></svg>
+                    </button>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-head">
+                    <h2 class="section-title"><svg><use href="#i-chart"/></svg> Dịch vụ công trực tuyến</h2>
+                </div>
+                <div class="dvc-grid">
+                    <article class="dvc-card dvc-total">
+                        <button type="button" class="dvc-head" data-open-catalog="" data-muc-do="">
+                            <span>Tổng số DVC</span><strong id="dvc-total">0</strong>
+                        </button>
+                        <div class="dvc-break">
+                            <button type="button" data-open-catalog="" data-muc-do="Toàn trình"><span>Toàn trình</span><strong id="dvc-total-full">0</strong></button>
+                            <button type="button" data-open-catalog="" data-muc-do="Một phần"><span>Một phần</span><strong id="dvc-total-part">0</strong></button>
+                        </div>
+                    </article>
+                    <article class="dvc-card dvc-tinh">
+                        <button type="button" class="dvc-head" data-open-catalog="Tỉnh" data-muc-do="DVC">
+                            <span>DVC cấp tỉnh</span><strong id="dvc-tinh">0</strong>
+                        </button>
+                        <div class="dvc-break">
+                            <button type="button" data-open-catalog="Tỉnh" data-muc-do="Toàn trình"><span>Toàn trình</span><strong id="dvc-tinh-full">0</strong></button>
+                            <button type="button" data-open-catalog="Tỉnh" data-muc-do="Một phần"><span>Một phần</span><strong id="dvc-tinh-part">0</strong></button>
+                        </div>
+                    </article>
+                    <article class="dvc-card dvc-xa">
+                        <button type="button" class="dvc-head" data-open-catalog="Xã" data-muc-do="DVC">
+                            <span>DVC cấp xã</span><strong id="dvc-xa">0</strong>
+                        </button>
+                        <div class="dvc-break">
+                            <button type="button" data-open-catalog="Xã" data-muc-do="Toàn trình"><span>Toàn trình</span><strong id="dvc-xa-full">0</strong></button>
+                            <button type="button" data-open-catalog="Xã" data-muc-do="Một phần"><span>Một phần</span><strong id="dvc-xa-part">0</strong></button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <div class="chart-grid">
+                <section class="card chart-card">
+                    <div class="chart-copy">
+                        <span class="kicker">Cơ cấu thực hiện TTHC</span>
+                        <h3>Cấp tỉnh và cấp xã</h3>
+                        <div class="legend">
+                            <span><i class="sw sw-blue"></i>Cấp tỉnh <strong id="chart-tinh">0</strong> <em id="chart-tinh-pct"></em></span>
+                            <span><i class="sw sw-violet"></i>Cấp xã <strong id="chart-xa">0</strong> <em id="chart-xa-pct"></em></span>
+                        </div>
+                    </div>
+                    <div class="radial" role="img" aria-label="Tỉ lệ TTHC cấp tỉnh và cấp xã">
+                        <svg viewBox="0 0 160 160">
+                            <circle class="ring-track" cx="80" cy="80" r="57"/>
+                            <circle id="ring-tinh" class="ring ring-blue" cx="80" cy="80" r="57" pathLength="100"/>
+                            <circle class="ring-track" cx="80" cy="80" r="41"/>
+                            <circle id="ring-xa" class="ring ring-violet" cx="80" cy="80" r="41" pathLength="100"/>
+                        </svg>
+                        <div class="radial-center"><strong id="chart-total">0</strong><span>TTHC</span></div>
+                    </div>
+                </section>
+
+                <section class="card chart-card">
+                    <div class="chart-copy">
+                        <span class="kicker">Mức độ cung cấp DVC</span>
+                        <h3>Toàn trình và một phần</h3>
+                        <div class="legend">
+                            <span><i class="sw sw-green"></i>Toàn trình <strong id="chart-full">0</strong> <em id="chart-full-pct"></em></span>
+                            <span><i class="sw sw-amber"></i>Một phần <strong id="chart-part">0</strong> <em id="chart-part-pct"></em></span>
+                        </div>
+                    </div>
+                    <div class="radial" role="img" aria-label="Tỉ lệ DVC toàn trình và một phần">
+                        <svg viewBox="0 0 160 160">
+                            <circle class="ring-track" cx="80" cy="80" r="57"/>
+                            <circle id="ring-full" class="ring ring-green" cx="80" cy="80" r="57" pathLength="100"/>
+                            <circle class="ring-track" cx="80" cy="80" r="41"/>
+                            <circle id="ring-part" class="ring ring-amber" cx="80" cy="80" r="41" pathLength="100"/>
+                        </svg>
+                        <div class="radial-center"><strong id="chart-dvc-total">0</strong><span>TTHC</span></div>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="chart-copy">
+                        <span class="kicker">Phân bố theo lĩnh vực</span>
+                        <h3>Lĩnh vực có nhiều TTHC nhất</h3>
+                    </div>
+                    <div id="bar-linhvuc" class="hbars"></div>
+                </section>
+
+                <section class="card">
+                    <div class="chart-copy">
+                        <span class="kicker">Biến động 12 tháng gần nhất</span>
+                        <h3>Số TTHC thay đổi theo tháng</h3>
+                        <div class="legend">
+                            <span><i class="sw sw-new"></i>Ban hành mới</span>
+                            <span><i class="sw sw-amd"></i>Sửa đổi</span>
+                            <span><i class="sw sw-abo"></i>Bãi bỏ</span>
+                        </div>
+                    </div>
+                    <div id="trend-chart" class="trend"></div>
+                </section>
+            </div>
+        </div>
+
+        <!-- ============== TAB 2: DANH MỤC ============== -->
+        <div id="panel-catalog" class="panel" role="tabpanel" hidden>
+            <section class="card">
+                <div class="card-head">
+                    <h2 class="section-title"><svg><use href="#i-table"/></svg> Danh mục thủ tục hành chính</h2>
+                </div>
+
+                <div class="toolbar">
+                    <div class="search">
+                        <svg><use href="#i-search"/></svg>
+                        <input type="search" id="f-search" placeholder="Tìm nhanh theo mã hoặc tên thủ tục…">
+                    </div>
+                    <button type="button" class="btn btn-secondary" id="btn-reset"><svg><use href="#i-refresh"/></svg> Xoá bộ lọc</button>
+                    <button type="button" class="btn btn-primary" id="btn-export"><svg><use href="#i-download"/></svg> Xuất Excel</button>
+                </div>
+
+                <div class="filters">
+                    <label class="field"><span>Trạng thái</span>
+                        <select id="f-trangthai" class="select">
+                            <option value="active" selected>Đang hiệu lực</option>
+                            <option value="abolished">Đã bãi bỏ</option>
+                            <option value="">Tất cả</option>
+                        </select>
+                    </label>
+                    <label class="field"><span>Cấp thực hiện</span>
+                        <select id="f-cap" class="select">
+                            <option value="">— Tất cả —</option>
+                            <option value="Tỉnh">Cấp tỉnh</option>
+                            <option value="Xã">Cấp xã</option>
+                        </select>
+                    </label>
+                    <label class="field"><span>Mức độ DVC</span>
+                        <select id="f-mucdo" class="select">
+                            <option value="">— Tất cả —</option>
+                            <option value="DVC">Có DVC (toàn trình + một phần)</option>
+                            <option value="Toàn trình">Toàn trình</option>
+                            <option value="Một phần">Một phần</option>
+                            <option value="Chưa cung cấp DVC">Chưa cung cấp DVC</option>
+                        </select>
+                    </label>
+                    <label class="field"><span>Phí / lệ phí</span>
+                        <select id="f-phi" class="select">
+                            <option value="">— Tất cả —</option>
+                            <option value="true">Có phí / lệ phí</option>
+                            <option value="false">Không có phí</option>
+                        </select>
+                    </label>
+                    <label class="field"><span>Cơ quan công bố</span>
+                        <select id="f-coquan" class="select"><option value="">— Tất cả —</option></select>
+                    </label>
+                    <label class="field"><span>Lĩnh vực</span>
+                        <select id="f-linhvuc" class="select"><option value="">— Tất cả —</option></select>
+                    </label>
+                    <label class="field"><span>Loại TTHC</span>
+                        <select id="f-loai" class="select"><option value="">— Tất cả —</option></select>
+                    </label>
+                    <label class="field"><span>Phạm vi</span>
+                        <select id="f-phamvi" class="select">
+                            <option value="">— Tất cả —</option>
+                            <option value="khongNganhDoc">Không tính ngành dọc</option>
+                            <option value="nganhDoc">Chỉ TTHC ngành dọc</option>
+                            <option value="rieng">TTHC riêng của tỉnh</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="table-meta">
+                    <div id="table-info" class="muted"></div>
+                    <div id="pagination-top" class="pagination"></div>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th class="col-stt">STT</th>
+                                <th class="col-ma">Mã TTHC</th>
+                                <th>Tên thủ tục hành chính</th>
+                                <th>Lĩnh vực</th>
+                                <th>Cơ quan công bố</th>
+                                <th>Cấp thực hiện</th>
+                                <th>Mức độ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body"></tbody>
+                    </table>
+                </div>
+
+                <div class="table-meta">
+                    <div></div>
+                    <div id="pagination" class="pagination"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Hộp thoại danh sách chi tiết biến động -->
+    <dialog id="detail-modal" class="modal">
+        <header class="modal-head">
+            <h3 id="detail-title"></h3>
+            <button type="button" class="icon-btn" id="detail-close" aria-label="Đóng"><svg><use href="#i-x"/></svg></button>
+        </header>
+        <div class="table-scroll modal-body">
+            <table class="data-table">
+                <thead>
+                    <tr><th class="col-stt">STT</th><th class="col-ma">Mã TTHC</th><th>Tên thủ tục</th><th>Lĩnh vực</th><th>Cấp</th><th>Ngày</th></tr>
+                </thead>
+                <tbody id="detail-body"></tbody>
+            </table>
+        </div>
+        <footer class="modal-foot">
+            <span id="detail-count" class="muted"></span>
+            <button type="button" class="btn btn-secondary" id="detail-export"><svg><use href="#i-download"/></svg> Xuất Excel</button>
+        </footer>
+    </dialog>
+
+    <script src="config.js"></script>
+    <script src="data-mau.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

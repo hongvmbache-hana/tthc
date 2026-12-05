@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Quản trị – Thống kê TTHC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="quan-tri.css">
+    <script src="theme-init.js"></script>
+</head>
+<body class="admin-body">
+    <svg class="sprite" aria-hidden="true">
+        <defs>
+            <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+            <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+            <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+            <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+            <symbol id="i-kiosk" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="14" rx="2"/><path d="M9 20h6M12 16v4M9 6h6M9 10h4"/></symbol>
+            <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+            <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+            <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+            <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+            <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+            <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+            <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+            <symbol id="i-chart" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
+            <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M4 17l6-5-6-5M12 19h8"/></symbol>
+            <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+            <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+            <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+            <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+            <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></symbol>
+            <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+            <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+        </defs>
+    </svg>
+
+    <div class="admin-shell">
+        <!-- ================= THANH BÊN ================= -->
+        <aside class="side" id="side">
+            <div class="side-brand">
+                <div class="brand-mark"><svg><use href="#i-shield"/></svg></div>
+                <div><div class="brand-title">Quản trị</div><div class="brand-sub">Thống kê TTHC · Kiosk</div></div>
+            </div>
+            <nav class="side-nav" id="side-nav">
+                <a href="#tong-quan" data-sec="tong-quan"><svg><use href="#i-home"/></svg>Tổng quan</a>
+                <a href="#cap-nhat" data-sec="cap-nhat"><svg><use href="#i-refresh"/></svg>Cập nhật dữ liệu<span class="nav-dot" id="nav-running" hidden></span></a>
+                <a href="#lich" data-sec="lich"><svg><use href="#i-clock"/></svg>Lịch tự động</a>
+                <a href="#kiosk" data-sec="kiosk"><svg><use href="#i-kiosk"/></svg>Kiosk niêm yết</a>
+                <a href="#bien-dong" data-sec="bien-dong"><svg><use href="#i-trend"/></svg>Biến động</a>
+                <a href="#lich-su" data-sec="lich-su"><svg><use href="#i-history"/></svg>Lịch sử thao tác</a>
+                <a href="#bao-mat" data-sec="bao-mat"><svg><use href="#i-lock"/></svg>Bảo mật</a>
+            </nav>
+            <div class="side-links">
+                <a href="index.html" target="_blank" rel="noopener"><svg><use href="#i-chart"/></svg>Trang thống kê<svg class="ext"><use href="#i-ext"/></svg></a>
+                <a href="kiosk.html" target="_blank" rel="noopener"><svg><use href="#i-kiosk"/></svg>Mở kiosk<svg class="ext"><use href="#i-ext"/></svg></a>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <header class="admin-top">
+                <button type="button" class="icon-btn menu-btn" id="btn-menu" aria-label="Mở menu"><svg><use href="#i-menu"/></svg></button>
+                <h1 id="sec-title">Tổng quan</h1>
+                <div class="admin-top-right">
+                    <span class="user-chip"><svg><use href="#i-lock"/></svg><span id="who">—</span></span>
+                    <button type="button" class="icon-btn" id="btn-theme" title="Đổi giao diện sáng/tối"><svg><use href="#i-moon"/></svg></button>
+                    <button type="button" class="btn btn-secondary" id="btn-logout"><svg><use href="#i-logout"/></svg><span>Đăng xuất</span></button>
+                </div>
+            </header>
+
+            <div class="admin-content">
+                <div id="toast" class="toast" role="status" hidden></div>
+
+                <!-- ================= TỔNG QUAN ================= -->
+                <section class="sec" id="sec-tong-quan" data-title="Tổng quan">
+                    <div class="kpi-grid">
+                        <div class="kpi"><small>TTHC đang hiệu lực</small><strong id="k-active">—</strong><span id="k-province" class="muted"></span></div>
+                        <div class="kpi"><small>Cấp tỉnh / cấp xã</small><strong id="k-levels">—</strong><span class="muted">một TTHC có thể ở cả 2 cấp</span></div>
+                        <div class="kpi"><small>DVC toàn trình / một phần</small><strong id="k-dvc">—</strong><span class="muted">dịch vụ công trực tuyến</span></div>
+                        <div class="kpi"><small>Cập nhật lần cuối</small><strong id="k-fetched" class="kpi-sm">—</strong><span id="k-last-state" class="muted"></span></div>
+                    </div>
+                    <div class="grid-2">
+                        <section class="card">
+                            <div class="card-head"><h2 class="section-title"><svg><use href="#i-db"/></svg> Dữ liệu hiện tại</h2></div>
+                            <dl class="kv">
+                                <dt>Tỉnh/thành</dt><dd id="d-province">—</dd>
+                                <dt>TTHC riêng của tỉnh</dt><dd id="d-rieng">—</dd>
+                                <dt>Đã bãi bỏ (lưu trữ)</dt><dd id="d-abolished">—</dd>
+                                <dt>Theo dõi bãi bỏ từ</dt><dd id="d-baseline">—</dd>
+                                <dt>Lần cập nhật tự động kế tiếp</dt><dd id="d-next">—</dd>
+                            </dl>
+                        </section>
+                        <section class="card">
+                            <div class="card-head"><h2 class="section-title"><svg><use href="#i-refresh"/></svg> Thao tác nhanh</h2></div>
+                            <div class="quick">
+                                <button type="button" class="quick-btn" data-goto="cap-nhat" data-run-update><svg><use href="#i-refresh"/></svg><b>Cập nhật dữ liệu ngay</b><span>Tải lại toàn bộ từ Cổng DVC Quốc gia</span></button>
+                                <button type="button" class="quick-btn" data-goto="kiosk"><svg><use href="#i-kiosk"/></svg><b>Cài đặt kiosk</b><span>Đơn vị tiếp nhận, phạm vi, giao diện</span></button>
+                                <button type="button" class="quick-btn" data-goto="lich"><svg><use href="#i-clock"/></svg><b>Lịch cập nhật</b><span id="q-schedule">—</span></button>
+                                <button type="button" class="quick-btn" data-goto="bao-mat"><svg><use href="#i-lock"/></svg><b>Bảo mật</b><span>Mật khẩu, phiên đăng nhập</span></button>
+                            </div>
+                        </section>
+                    </div>
+                    <section class="card">
+                        <div class="card-head card-head-row">
+                            <h2 class="section-title"><svg><use href="#i-history"/></svg> Thao tác gần đây</h2>
+                            <a href="#lich-su" class="link-more">Xem toàn bộ lịch sử →</a>
+                        </div>
+                        <div class="recent-ops" id="recent-ops"></div>
+                    </section>
+                </section>
+
+                <!-- ================= LỊCH SỬ THAO TÁC ================= -->
+                <section class="sec" id="sec-lich-su" data-title="Lịch sử thao tác" hidden>
+                    <section class="card">
+                        <div class="card-head card-head-row">
+                            <h2 class="section-title"><svg><use href="#i-history"/></svg> Lịch sử thao tác trên hệ thống</h2>
+                            <a class="btn btn-secondary" id="audit-export" href="api/admin/audit.csv"><svg><use href="#i-download"/></svg> Xuất Excel</a>
+                        </div>
+                        <p class="muted">Ghi lại mọi thao tác: đăng nhập, sửa lịch cập nhật, sửa cấu hình kiosk (kèm giá trị trước → sau), chạy cập nhật dữ liệu (thủ công và theo lịch), đổi mật khẩu… Lưu tối đa 5.000 thao tác gần nhất.</p>
+                        <form id="audit-filter" class="audit-filter">
+                            <label class="field audit-q"><span>Tìm kiếm</span>
+                                <span class="input-ico"><svg><use href="#i-search"/></svg><input type="search" name="q" class="select" placeholder="Thao tác, nội dung, người thực hiện, IP…"></span></label>
+                            <label class="field"><span>Nhóm</span>
+                                <select name="category" class="select">
+                                    <option value="">Tất cả</option>
+                                    <option value="cau-hinh">Cấu hình</option>
+                                    <option value="du-lieu">Dữ liệu</option>
+                                    <option value="dang-nhap">Đăng nhập</option>
+                                    <option value="bao-mat">Bảo mật</option>
+                                </select></label>
+                            <label class="field"><span>Người thực hiện</span><select name="user" class="select" id="audit-user"><option value="">Tất cả</option></select></label>
+                            <label class="field"><span>Kết quả</span>
+                                <select name="result" class="select"><option value="">Tất cả</option><option value="ok">Thành công</option><option value="fail">Thất bại</option></select></label>
+                            <label class="field"><span>Từ ngày</span><input type="date" name="from" class="select"></label>
+                            <label class="field"><span>Đến ngày</span><input type="date" name="to" class="select"></label>
+                            <button type="button" class="btn btn-secondary" id="audit-clear"><svg><use href="#i-reset"/></svg> Xoá lọc</button>
+                        </form>
+                        <div class="table-meta">
+                            <div id="audit-info" class="muted"></div>
+                            <div id="audit-pager" class="pagination"></div>
+                        </div>
+                        <div class="table-scroll">
+                            <table class="data-table audit-table">
+                                <thead><tr><th>Thời gian</th><th>Người thực hiện</th><th>Nhóm</th><th>Thao tác</th><th>Nội dung thay đổi (trước → sau)</th><th>Địa chỉ IP</th></tr></thead>
+                                <tbody id="audit-body"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+
+                <!-- ================= CẬP NHẬT ================= -->
+                <section class="sec" id="sec-cap-nhat" data-title="Cập nhật dữ liệu" hidden>
+                    <section class="card">
+                        <div class="card-head"><h2 class="section-title"><svg><use href="#i-refresh"/></svg> Cập nhật từ Cổng DVC Quốc gia</h2></div>
+                        <p class="muted">Tải lại danh mục TTHC, dịch vụ công trực tuyến và chi tiết các TTHC mới/thay đổi; so sánh với lần trước để ghi nhận ban hành mới, sửa đổi, bãi bỏ. Thường mất 5–10 phút.</p>
+                        <div class="update-row">
+                            <button type="button" class="btn btn-primary" id="btn-update" data-run-update><svg><use href="#i-refresh"/></svg> Cập nhật ngay</button>
+                            <span id="run-state" class="pill">—</span>
+                        </div>
+                        <div id="progress" class="progress" hidden>
+                            <div class="progress-label"><span id="progress-text"></span><span id="progress-num"></span></div>
+                            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+                        </div>
+                        <details class="log-box" id="log-box">
+                            <summary><svg><use href="#i-terminal"/></svg> Nhật ký chạy</summary>
+                            <pre id="log"></pre>
+                        </details>
+                    </section>
+                    <section class="card">
+                        <div class="card-head"><h2 class="section-title"><svg><use href="#i-ban"/></svg> Cơ quan công bố bị loại trừ</h2></div>
+                        <p class="muted">TTHC do các cơ quan dưới đây công bố sẽ bị <b>gỡ khỏi hệ thống</b> (trang thống kê, kiosk) và <b>không được tải về</b> ở các lần cập nhật sau. Gỡ theo cách này không bị tính là "bãi bỏ".</p>
+                        <div class="excl-list" id="excl-list"></div>
+                        <div class="excl-add">
+                            <label class="field"><span>Thêm cơ quan cần loại trừ</span>
+                                <select id="excl-select" class="select"><option value="">— Chọn cơ quan công bố —</option></select></label>
+                            <button type="button" class="btn btn-primary" id="excl-add"><svg><use href="#i-ban"/></svg> Loại trừ</button>
+                        </div>
+                        <p class="hint">Hệ thống cũng tự bỏ TTHC do sở, ngành, UBND của tỉnh/thành khác công bố.</p>
+                    </section>
+                    <section class="card">
+                        <div class="card-head"><h2 class="section-title">Lịch sử cập nhật</h2></div>
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead><tr><th>Bắt đầu</th><th>Hình thức</th><th>Thời gian chạy</th><th>Kết quả</th><th>Số TTHC</th><th>Mới</th><th>Sửa đổi</th><th>Bãi bỏ</th></tr></thead>
+                                <tbody id="history-body"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+
+                <!-- ================= LỊCH ================= -->
+                <section class="sec" id="sec-lich" data-title="Lịch cập nhật tự động" hidden>
+                    <section class="card card-narrow">
+                        <div class="card-head"><h2 class="section-title"><svg><use href="#i-clock"/></svg> Lịch cập nhật tự động</h2></div>
+                        <form id="schedule-form" class="form-grid">
+                            <label class="switch switch-inline span-2">
+                                <input type="checkbox" name="enabled"><span class="switch-track"></span><span>Bật cập nhật tự động</span>
+                            </label>
+                            <label class="field"><span>Tần suất</span>
+                                <select name="mode" class="select">
+                                    <option value="daily">Hằng ngày</option><option value="weekly">Hằng tuần</option><option value="hours">Mỗi … giờ</option>
+                                </select></label>
+                            <label class="field" data-for="weekly"><span>Thứ</span>
+                                <select name="weekday" class="select">
+                                    <option value="1">Thứ Hai</option><option value="2">Thứ Ba</option><option value="3">Thứ Tư</option><option value="4">Thứ Năm</option>
+                                    <option value="5">Thứ Sáu</option><option value="6">Thứ Bảy</option><option value="0">Chủ nhật</option>
+                                </select></label>
+                            <label class="field" data-for="daily weekly"><span>Giờ chạy</span><input type="time" name="time" class="select" required></label>
+                            <label class="field" data-for="hours"><span>Số giờ giữa 2 lần</span><input type="number" name="everyHours" class="select" min="1" max="168" step="1"></label>
+                            <label class="field span-2"><span>Tỉnh/thành phố lấy dữ liệu</span><input type="text" name="provinceName" class="select" maxlength="80"></label>
+                            <div class="form-foot span-2"><button type="submit" class="btn btn-primary">Lưu lịch</button><span class="muted" id="schedule-next"></span></div>
+                        </form>
+                        <p class="hint">Lịch chỉ chạy khi máy chủ đang bật. Đổi tỉnh/thành thì lần cập nhật sau sẽ lập mốc dữ liệu mới.</p>
+                    </section>
+                </section>
+
+                <!-- ================= KIOSK ================= -->
+                <section class="sec" id="sec-kiosk" data-title="Cài đặt kiosk niêm yết" hidden>
+                    <form id="kiosk-form" class="kiosk-form">
+                        <section class="card">
+                            <div class="card-head"><h2 class="section-title">Tiêu đề & đơn vị</h2></div>
+                            <div class="form-grid">
+                                <label class="field span-2"><span>Tiêu đề bảng</span><input name="title" class="select" maxlength="120"></label>
+                                <label class="field span-2"><span>Tên đơn vị (dòng phụ)</span><input name="subtitle" class="select" maxlength="160"></label>
+                                <label class="field span-2"><span>Khẩu hiệu</span><input name="slogan" class="select" maxlength="160"></label>
+                            </div>
+                        </section>
+                        <section class="card">
+                            <div class="card-head"><h2 class="section-title">Nơi nộp hồ sơ trên Cổng DVC</h2></div>
+                            <div class="form-grid">
+                                <label class="field span-2"><span>Phường / xã / đặc khu tiếp nhận</span>
+                                    <select name="wardCode" id="kc-ward" class="select"><option value="">Đang tải danh sách…</option></select></label>
+                            </div>
+                            <p class="hint">Nút "Nộp hồ sơ" trên kiosk mở thẳng biểu mẫu nộp của cơ quan tiếp nhận tại đơn vị này.</p>
+                        </section>
+                        <section class="card">
+                            <div class="card-head"><h2 class="section-title">Thủ tục niêm yết</h2></div>
+                            <div class="form-grid">
+                                <label class="field span-2"><span>Phạm vi</span>
+                                    <select name="scope" class="select">
+                                        <option value="xa">TTHC thực hiện tại cấp xã</option><option value="tinh">TTHC thực hiện tại cấp tỉnh</option><option value="all">Tất cả TTHC cấp tỉnh và cấp xã</option>
+                                    </select></label>
+                                <label class="check span-2"><input type="checkbox" name="includeNganhDoc"> Gồm cả TTHC ngành dọc (Công an, Thuế, BHXH…)</label>
+                                <label class="check span-2"><input type="checkbox" name="includeNoiBo"> Gồm cả TTHC nội bộ</label>
+                            </div>
+                            <p class="hint" id="kc-count"></p>
+                        </section>
+                        <section class="card">
+                            <div class="card-head"><h2 class="section-title">Hiển thị</h2></div>
+                            <div class="form-grid">
+                                <label class="field"><span>Phân nhóm thẻ theo</span><select name="groupBy" class="select"><option value="linhVuc">Lĩnh vực</option><option value="coQuan">Cơ quan công bố</option><option value="mucDo">Mức độ DVC</option></select></label>
+                                <label class="field"><span>Sắp xếp</span><select name="sortBy" class="select"><option value="count_desc">Nhiều thủ tục trước</option><option value="name_asc">Theo tên A → Z</option></select></label>
+                                <label class="field"><span>Số thẻ mỗi trang</span><select name="cardsPerPage" class="select"><option value="8">8</option><option value="10">10</option><option value="12">12</option><option value="15">15</option><option value="18">18</option><option value="999">Tất cả</option></select></label>
+                                <label class="field"><span>Số cột (màn hình lớn)</span><select name="columns" class="select"><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label>
+                                <label class="field"><span>Màu thẻ</span><select name="colorTheme" class="select"><option value="red">Đỏ</option><option value="burgundy">Đỏ đô</option><option value="blue">Xanh dương</option><option value="emerald">Xanh lục</option></select></label>
+                                <label class="field"><span>Màu đầu trang</span><select name="bannerBg" class="select"><option value="white">Trắng</option><option value="red">Đỏ</option><option value="blue">Xanh đậm</option><option value="slate">Đen xám</option></select></label>
+                                <label class="field"><span>Tự chuyển trang</span><select name="autoSlide" class="select"><option value="0">Tắt</option><option value="10">10 giây</option><option value="15">15 giây</option><option value="30">30 giây</option></select></label>
+                                <label class="field"><span>Tự về trang chủ khi không dùng</span><select name="idleReset" class="select"><option value="0">Tắt</option><option value="60">1 phút</option><option value="120">2 phút</option><option value="300">5 phút</option></select></label>
+                                <label class="check span-2"><input type="checkbox" name="showCount"> Hiện số thủ tục trên thẻ</label>
+                                <label class="check span-2"><input type="checkbox" name="showDepartment"> Hiện cơ quan quản lý trên thẻ</label>
+                                <label class="check span-2"><input type="checkbox" name="showStats"> Hiện thống kê nhanh trên đầu trang</label>
+                            </div>
+                        </section>
+                        <section class="card">
+                            <div class="card-head"><h2 class="section-title">Chân trang</h2></div>
+                            <div class="form-grid">
+                                <label class="field span-2"><span>Dòng hướng dẫn</span><input name="footerText" class="select" maxlength="200"></label>
+                                <label class="field span-2"><span>Chữ chạy</span><input name="marquee" class="select" maxlength="200"></label>
+                                <label class="field"><span>Đường dây nóng</span><input name="hotline" class="select" maxlength="60"></label>
+                            </div>
+                        </section>
+                        <div class="sticky-bar">
+                            <button type="button" class="btn btn-secondary" id="kc-reset"><svg><use href="#i-reset"/></svg> Khôi phục mặc định</button>
+                            <span class="muted" id="kc-msg"></span>
+                            <a href="kiosk.html" target="_blank" rel="noopener" class="btn btn-secondary"><svg><use href="#i-eye"/></svg> Xem kiosk</a>
+                            <button type="submit" class="btn btn-primary">Lưu cấu hình kiosk</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- ================= BIẾN ĐỘNG ================= -->
+                <section class="sec" id="sec-bien-dong" data-title="Biến động ghi nhận" hidden>
+                    <section class="card">
+                        <div class="card-head"><h2 class="section-title"><svg><use href="#i-trend"/></svg> Biến động hệ thống tự phát hiện giữa các lần cập nhật</h2></div>
+                        <p class="muted">Ban hành mới / sửa đổi theo ngày trên Cổng xem ở <a href="index.html" target="_blank" rel="noopener">trang thống kê</a>. Bảng này liệt kê thay đổi phát hiện khi so sánh dữ liệu, gồm cả TTHC bãi bỏ.</p>
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead><tr><th>Ngày</th><th>Loại</th><th class="col-ma">Mã TTHC</th><th>Tên thủ tục</th><th>Nội dung thay đổi</th></tr></thead>
+                                <tbody id="changes-body"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+
+                <!-- ================= BẢO MẬT ================= -->
+                <section class="sec" id="sec-bao-mat" data-title="Bảo mật" hidden>
+                    <div class="grid-2">
+                        <section class="card">
+                            <div class="card-head"><h2 class="section-title"><svg><use href="#i-lock"/></svg> Đổi mật khẩu</h2></div>
+                            <form id="pw-form" class="form-grid" autocomplete="off">
+                                <input type="text" name="username" autocomplete="username" class="visually-hidden" tabindex="-1" aria-hidden="true">
+                                <label class="field span-2"><span>Mật khẩu hiện tại</span><input type="password" name="current" class="select" autocomplete="current-password" required></label>
+                                <label class="field"><span>Mật khẩu mới</span><input type="password" name="next" class="select" autocomplete="new-password" required></label>
+                                <label class="field"><span>Nhập lại mật khẩu mới</span><input type="password" name="next2" class="select" autocomplete="new-password" required></label>
+                                <div class="form-foot span-2"><button type="submit" class="btn btn-primary">Đổi mật khẩu</button><span class="muted" id="pw-msg"></span></div>
+                            </form>
+                            <p class="hint">Ít nhất 10 ký tự, có cả chữ và số. Đổi mật khẩu sẽ đăng xuất các phiên khác của tài khoản.</p>
+                        </section>
+                        <section class="card">
+                            <div class="card-head"><h2 class="section-title"><svg><use href="#i-shield"/></svg> Tài khoản & phiên đăng nhập</h2></div>
+                            <dl class="kv">
+                                <dt>Tài khoản</dt><dd id="s-user">—</dd>
+                                <dt>Đăng nhập gần nhất</dt><dd id="s-last">—</dd>
+                                <dt>Đổi mật khẩu lần cuối</dt><dd id="s-pwdate">—</dd>
+                                <dt>Truy cập mạng</dt><dd id="s-network">—</dd>
+                            </dl>
+                            <form id="hours-form" class="inline-form">
+                                <label class="field"><span>Tự đăng xuất sau (giờ)</span><input type="number" name="hours" class="select" min="1" max="72" step="1"></label>
+                                <button type="submit" class="btn btn-secondary">Lưu</button>
+                            </form>
+                            <div class="sessions" id="sessions"></div>
+                            <button type="button" class="btn btn-secondary" id="btn-logout-others"><svg><use href="#i-logout"/></svg> Đăng xuất các phiên khác</button>
+                        </section>
+                    </div>
+                    <section class="card">
+                        <div class="card-head card-head-row">
+                            <h2 class="section-title">Đăng nhập gần đây</h2>
+                            <a href="#lich-su" class="link-more" id="login-history-link">Xem toàn bộ trong Lịch sử thao tác →</a>
+                        </div>
+                        <div class="recent-ops" id="recent-logins"></div>
+                    </section>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="quan-tri.js"></script>
+</body>
+</html>

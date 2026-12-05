@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Đăng nhập quản trị – Thống kê TTHC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="quan-tri.css">
+    <script src="theme-init.js"></script>
+</head>
+<body class="auth-body">
+    <svg class="sprite" aria-hidden="true">
+        <defs>
+            <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+            <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+            <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+            <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+        </defs>
+    </svg>
+
+    <main class="auth-wrap">
+        <div class="auth-card">
+            <div class="auth-head">
+                <div class="brand-mark"><svg><use href="#i-shield"/></svg></div>
+                <div>
+                    <h1 id="auth-title">Đăng nhập quản trị</h1>
+                    <p id="auth-sub" class="muted">Thống kê TTHC · Kiosk niêm yết</p>
+                </div>
+            </div>
+
+            <div id="setup-note" class="auth-note" hidden>
+                Đây là lần đầu sử dụng. Hãy tạo <b>tài khoản quản trị</b> để bảo vệ phần cài đặt dữ liệu, lịch cập nhật và kiosk.
+                Mật khẩu cần ít nhất 10 ký tự, có cả chữ và số.
+            </div>
+
+            <form id="auth-form" class="auth-form" autocomplete="on" novalidate>
+                <label class="field"><span>Tên đăng nhập</span>
+                    <input type="text" id="f-user" class="select" autocomplete="username" required maxlength="32" spellcheck="false" autocapitalize="off">
+                </label>
+                <label class="field"><span>Mật khẩu</span>
+                    <span class="pw-wrap">
+                        <input type="password" id="f-pass" class="select" autocomplete="current-password" required maxlength="200">
+                        <button type="button" class="pw-toggle" data-toggle="f-pass" aria-label="Hiện/ẩn mật khẩu"><svg><use href="#i-eye"/></svg></button>
+                    </span>
+                </label>
+                <label class="field" id="confirm-field" hidden><span>Nhập lại mật khẩu</span>
+                    <input type="password" id="f-pass2" class="select" autocomplete="new-password" maxlength="200">
+                </label>
+                <div id="pw-meter" class="pw-meter" hidden><i></i><span></span></div>
+                <p id="auth-msg" class="auth-msg" role="alert"></p>
+                <button type="submit" class="btn btn-primary btn-block" id="auth-submit"><svg><use href="#i-lock"/></svg><span>Đăng nhập</span></button>
+            </form>
+
+            <a href="index.html" class="auth-back"><svg><use href="#i-back"/></svg> Về trang thống kê</a>
+        </div>
+    </main>
+
+    <script src="dang-nhap.js"></script>
+</body>
+</html>

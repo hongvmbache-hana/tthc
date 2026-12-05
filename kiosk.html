@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiosk niêm yết & nộp hồ sơ thủ tục hành chính</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="kiosk.css">
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <!-- Biểu trưng Hành chính công: 5 bàn tay quay quanh tâm tạo ngôi sao -->
+            <g id="hcc-hand">
+                <path d="M 64 246 C 72 230 84 216 102 210 C 90 226 78 238 64 246 Z" fill="#F5CF63"/>
+                <path d="M 64 246 C 46 220 28 175 40 130 C 48 94 76 76 112 76 L 185 76 C 190 76 192 79 192 83 L 192 90 C 192 94 190 96 185 96 L 108 96 C 102 96 99 99 99 102 C 99 105 102 108 108 108 L 175 108 C 180 108 182 111 182 115 L 182 122 C 182 126 180 128 175 128 L 108 128 C 102 128 99 131 99 134 C 99 137 102 140 108 140 L 162 140 C 167 140 169 143 169 147 L 169 154 C 169 158 167 160 162 160 L 108 160 C 102 160 99 163 99 166 C 99 169 102 172 108 172 L 148 172 C 153 172 155 175 155 179 L 155 186 C 155 190 153 192 148 192 L 116 192 C 106 192 98 200 102 210 C 86 222 74 236 64 246 Z" fill="#B81C24"/>
+            </g>
+            <symbol id="logo-hcc" viewBox="0 0 400 400">
+                <use href="#hcc-hand"/><use href="#hcc-hand" transform="rotate(72 200 200)"/><use href="#hcc-hand" transform="rotate(144 200 200)"/><use href="#hcc-hand" transform="rotate(216 200 200)"/><use href="#hcc-hand" transform="rotate(288 200 200)"/>
+            </symbol>
+            <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+            <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+            <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+            <symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12"/></symbol>
+            <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+            <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+            <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+            <symbol id="i-max" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+            <symbol id="i-min" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
+            <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+            <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+            <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></symbol>
+            <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+            <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+            <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5l8-2v18M12 9h6a2 2 0 0 1 2 2v10M2 21h20M8 8h.01M8 12h.01M8 16h.01M16 13h.01M16 17h.01"/></symbol>
+            <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+            <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+            <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+            <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+            <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></symbol>
+            <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+            <symbol id="i-docs" viewBox="0 0 24 24"><path d="M8 3h8l4 4v11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M16 3v4h4M10 11h7M10 14h7M10 17h4"/><path d="M4 7v13a1 1 0 0 0 1 1h11"/></symbol>
+            <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+        </defs>
+    </svg>
+
+    <div id="kiosk" class="kiosk">
+        <!-- ================= 1. ĐẦU TRANG ================= -->
+        <header class="k-header" id="k-header">
+            <div class="k-wrap k-header-row">
+                <div class="k-brand">
+                    <svg class="k-logo"><use href="#logo-hcc"/></svg>
+                    <div>
+                        <h1 id="k-title">BẢNG NIÊM YẾT THỦ TỤC HÀNH CHÍNH</h1>
+                        <p id="k-subtitle" class="k-subtitle">TRUNG TÂM PHỤC VỤ HÀNH CHÍNH CÔNG XÃ BA CHẼ</p>
+                        <p id="k-slogan" class="k-slogan"></p>
+                    </div>
+                </div>
+                <div class="k-header-right">
+                    <div class="k-chips" id="k-chips"></div>
+                    <div class="k-header-tools">
+                        <div class="k-clock"><svg><use href="#i-clock"/></svg><span id="k-clock">--:--:--</span></div>
+                        <button type="button" class="k-tool" id="k-contrast" title="Chế độ tương phản cao cho người cao tuổi / khiếm thị"><span class="contrast-ico"><i></i><i></i></span></button>
+                        <button type="button" class="k-tool k-hide-sm" id="k-fullscreen" title="Chế độ toàn màn hình"><svg><use href="#i-max"/></svg></button>                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================= 2. THANH CÔNG CỤ ================= -->
+        <div class="k-toolbar">
+            <div class="k-wrap k-toolbar-row">
+                <button type="button" class="k-home" id="k-home"><svg><use href="#i-home"/></svg><span>Trang chủ</span></button>
+                <div class="k-search">
+                    <svg class="k-search-ico"><use href="#i-search"/></svg>
+                    <input type="text" id="k-search" placeholder="Chạm vào đây để nhập mã hoặc tên thủ tục..." autocomplete="off">
+                    <button type="button" class="k-search-clear" id="k-search-clear" hidden aria-label="Xoá"><svg><use href="#i-x"/></svg></button>
+                    <div class="k-search-drop" id="k-search-drop" hidden></div>
+                </div>
+                <div class="k-lt" aria-label="Thủ tục liên thông">
+                    <button type="button" class="k-lt-btn" data-lt="3.000722" title="Liên thông thủ tục hành chính về đăng ký khai sinh, đăng ký thường trú, cấp thẻ căn cước, cấp thẻ bảo hiểm y tế cho trẻ em dưới 6 tuổi">
+                        <span class="k-lt-ico"><svg><use href="#i-docs"/></svg></span>
+                        <span class="k-lt-txt"><b>Liên thông khai sinh</b><small>Thường trú · Căn cước · BHYT trẻ dưới 6 tuổi</small></span>
+                    </button>
+                    <button type="button" class="k-lt-btn" data-lt="2.002913" title="Thủ tục liên thông về đăng ký khai tử, xóa đăng ký thường trú, hưởng chế độ tử tuất (trợ cấp tuất và trợ cấp mai táng)/hỗ trợ chi phí mai táng/hưởng mai táng phí">
+                        <span class="k-lt-ico"><svg><use href="#i-docs"/></svg></span>
+                        <span class="k-lt-txt"><b>Liên thông khai tử</b><small>Xóa thường trú · Tử tuất · Mai táng phí</small></span>
+                    </button>
+                </div>
+                <div class="k-toolbar-right">
+                    <a href="index.html" class="k-stats-btn" title="Trang thống kê dữ liệu TTHC"><svg><use href="#i-chart"/></svg><span>Thống kê TTHC</span></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 3. NỘI DUNG ================= -->
+        <main class="k-wrap k-main" id="k-main">
+            <div id="k-loading" class="k-loading">Đang tải danh mục thủ tục hành chính…</div>
+
+            <!-- Lưới thẻ lĩnh vực -->
+            <section id="k-grid-view" hidden>
+                <div class="k-grid" id="k-grid"></div>
+                <div class="k-pagebar">
+                    <div class="k-pagebar-info"><strong id="k-total"></strong><span id="k-autoslide" class="k-autoslide" hidden></span></div>
+                    <div class="k-pager">
+                        <button type="button" id="k-prev" title="Trang trước"><svg><use href="#i-left"/></svg></button>
+                        <span id="k-page">1 / 1</span>
+                        <button type="button" id="k-next" title="Trang tiếp theo"><svg><use href="#i-right"/></svg></button>
+                        <div id="k-pagejump" class="k-pagejump"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Danh mục thủ tục của 1 nhóm -->
+            <section id="k-group-view" class="k-group" hidden>
+                <div class="k-group-head">
+                    <div class="k-group-title">
+                        <button type="button" class="k-back" id="k-back"><svg><use href="#i-left"/></svg><span>Quay lại</span></button>
+                        <div>
+                            <div class="k-group-kicker">Danh mục niêm yết chính thức <span id="k-group-count" class="k-pill-w"></span></div>
+                            <h2 id="k-group-name"></h2>
+                        </div>
+                    </div>
+                    <div class="k-group-tools">
+                        <div class="k-group-search"><svg><use href="#i-search"/></svg><input type="text" id="k-group-search" placeholder="Lọc trong nhóm này..."></div>
+                        <select id="k-group-dvc">
+                            <option value="">Tất cả mức độ DVC</option>
+                            <option value="Toàn trình">DVCTT Toàn trình</option>
+                            <option value="Một phần">DVCTT Một phần</option>
+                            <option value="Chưa cung cấp DVC">Trực tiếp tại Một cửa</option>
+                        </select>
+                        <button type="button" class="k-print" id="k-print"><svg><use href="#i-print"/></svg><span>In bảng niêm yết</span></button>
+                    </div>
+                </div>
+                <div class="k-proc-list" id="k-proc-list"></div>
+                <div class="k-group-foot">
+                    <span id="k-group-foot-count"></span>
+                    <button type="button" class="k-link" id="k-back2">← Quay lại danh sách</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- ================= 4. CHÂN TRANG ================= -->
+        <footer class="k-footer">
+            <div class="k-wrap k-footer-row">
+                <div class="k-foot-info"><span class="k-i">i</span><p id="k-footer-text"></p></div>
+                <div class="k-marquee" id="k-marquee-wrap"><span class="k-live"></span><div class="k-marquee-box"><span id="k-marquee"></span></div></div>
+                <div class="k-foot-right">
+                    <span class="k-hotline" id="k-hotline-wrap" hidden><svg><use href="#i-phone"/></svg>Đường dây nóng: <b id="k-hotline"></b></span>
+                    <span class="k-foot-sys">Dữ liệu: Cổng DVC Quốc gia · <span id="k-data-time"></span></span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ================= HỘP THOẠI: CHI TIẾT THỦ TỤC ================= -->
+    <dialog id="dlg-detail" class="k-dlg k-dlg-xl">
+        <div class="k-dlg-dark-head">
+            <div class="k-dlg-head-left"><span class="k-code-dark" id="d-code"></span><span id="d-field" class="k-dlg-sub"></span></div>
+            <button type="button" class="k-dlg-x" data-close aria-label="Đóng"><svg><use href="#i-x"/></svg></button>
+        </div>
+        <div class="k-dlg-body" id="d-body">
+            <span class="k-label-red">TÊN THỦ TỤC HÀNH CHÍNH</span>
+            <h2 class="d-name" id="d-name"></h2>
+
+            <div class="d-submit">
+                <div class="d-submit-text">
+                    <strong>Nộp hồ sơ trực tuyến</strong>
+                    <span id="d-submit-where">trên Cổng Dịch vụ công quốc gia</span>
+                </div>
+                <div class="d-submit-actions">
+                    <button type="button" class="k-btn-red" id="d-submit"><svg><use href="#i-send"/></svg>Nộp hồ sơ</button>
+                    <button type="button" class="k-btn-light" id="d-qr"><svg><use href="#i-qr"/></svg>Quét QR</button>
+                    <a class="k-btn-light" id="d-portal" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>Xem trên Cổng</a>
+                </div>
+            </div>
+
+            <div class="d-cells" id="d-cells"></div>
+            <div id="d-portal-info" class="d-portal-info"></div>
+        </div>
+        <div class="k-dlg-foot"><span></span><button type="button" class="k-btn-dark" data-close>Đóng</button></div>
+    </dialog>
+
+    <!-- ================= HỘP THOẠI: QR ================= -->
+    <dialog id="dlg-qr" class="k-dlg k-dlg-sm">
+        <div class="k-dlg-body k-center">
+            <span class="k-code" id="q-code"></span>
+            <h3 class="q-name" id="q-name"></h3>
+            <div class="q-box"><img id="q-img" alt="Mã QR"></div>
+            <p class="q-hint">Dùng <b>Camera điện thoại</b> hoặc <b>Zalo</b> quét mã để xem toàn văn hướng dẫn và nộp hồ sơ trực tuyến.</p>
+            <button type="button" class="k-btn-gray k-block" data-close>Đóng</button>
+        </div>
+    </dialog>
+
+
+
+    <script src="kiosk.js"></script>
+</body>
+</html>

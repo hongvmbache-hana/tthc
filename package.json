@@ -1,0 +1,15 @@
+{
+  "name": "thongke-tthc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Thống kê thủ tục hành chính, kiosk niêm yết & nộp hồ sơ, trang quản trị – dữ liệu từ Cổng Dịch vụ công Quốc gia",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "update-now": "node index.js --update-now"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}
